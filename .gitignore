@@ -1,0 +1,13 @@
+# .gitignore files
+
+# specified files
+Manifest.toml
+
+# ignored files
+**.jld2
+**.ipynb
+
+# ignored folders
+.vscode/**
+drafts/**
+results/**
