@@ -55,6 +55,6 @@ with_theme(theme_latexfonts()) do
     )
     s = scatter!(axes, x, y, color = vel, colormap = :roma, markersize = 4, nan_color = :gray)
     Colorbar(fig[1, 2], s, height = 300, width = 10, label = "Velocity", ticklabelsize = 16, labelpadding = 5)
-    joinpath("examples", "collapse_dry", "images", "same_cmap.png") |> p -> save(p, fig)
+    joinpath(@__DIR__, "..", "images", "same_cmap.png") |> p -> save(p, fig)
     fig
 end

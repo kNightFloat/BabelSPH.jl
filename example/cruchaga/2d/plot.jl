@@ -1,6 +1,6 @@
 #=
   @ author: ChenyuBao <chenyu.bao@outlook.com>
-  @ date: 2026-02-25 22:50:48
+  @ date: 2026-03-04 21:15:48
   @ license: MIT
   @ language: Julia
   @ declaration: BabelSPH.jl is a framework of SPH running on CPU and GPU.
@@ -15,7 +15,7 @@ using EtherDevices
 using EtherElems
 using EtherHeaders
 
-case = DataIO.Case(joinpath("results", "collapse_dry", "extrapolation"))
+case = DataIO.Case(joinpath("results", "cruchaga", "2d"))
 config_dict = DataIO.configdict(case)
 DataIO.read!(case)
 
@@ -55,6 +55,6 @@ with_theme(theme_latexfonts()) do
     )
     s = scatter!(axes, x, y, color = vel, colormap = :roma, markersize = 4, nan_color = :gray)
     Colorbar(fig[1, 2], s, height = 300, width = 10, label = "Velocity", ticklabelsize = 16, labelpadding = 5)
-    joinpath("examples", "collapse_dry", "images", "extrapolation_cmap.png") |> p -> save(p, fig)
+    joinpath(@__DIR__, "..", "images", "cruchaga_2d.png") |> p -> save(p, fig)
     fig
 end
